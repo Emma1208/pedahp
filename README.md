@@ -37,6 +37,18 @@ Pour créer le jeton : GitHub → Settings → Developer settings → Personal a
 
 Attention : ce dépôt est public, donc `data.json` est lisible par tout le monde. Pour garder les données privées, créez un second dépôt privé (par exemple `pedahp-data`) et indiquez-le dans les paramètres ; l'application publiée reste publique, vos données non.
 
+## Copies datées et restauration
+
+À chaque envoi, pedahp dépose aussi une copie datée dans `sauvegardes/data-AAAA-MM-JJ.json`, réécrite au fil de la journée. Depuis **Paramètres → Sauvegarde automatique sur GitHub**, la liste « Copies datées » permet de revenir à un état antérieur en un clic ; les données actuelles sont remplacées par celles de la copie choisie.
+
+## Dupliquer une option
+
+Dans **Paramètres → Options par classe**, le bouton « Dupliquer cette option » reprend le plan, la référence, la discipline, la durée et la prévision de l'option affichée, puis vide la classe. Indiquez la classe de destination et enregistrez : la nouvelle option est créée sans ressaisie.
+
+## Contrôle avant génération
+
+Avant d'appeler le service IA, pedahp vérifie la classe, l'option, la discipline, le format de l'année scolaire, le numéro de semaine, le point du programme et la source exclusive. Ce qui manque est signalé au-dessus du formulaire et la préparation ne démarre pas, ce qui évite un document incomplet.
+
 ## `data.json`
 
 Le fichier `data.json` à la racine sert de valeurs par défaut et de format de sauvegarde. Il est lu au démarrage lorsque aucune option n'est encore enregistrée, et peut être réimporté depuis l'application.
