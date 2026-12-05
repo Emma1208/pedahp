@@ -25,7 +25,6 @@
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body{font:15px/1.55 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.015em;color:var(--brand)}
@@ -180,6 +179,15 @@ progress{width:100%;height:8px}
 .data-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;color:var(--muted);margin:8px 0}
 .kv dt{font-weight:600;color:var(--ink)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.subtabs button{border:1px solid transparent;background:none;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subtabs button:hover{background:var(--surface-2);color:var(--brand)}
+.subtabs button.is-active{background:#eef3fb;border-color:#d7e2f2;color:var(--brand)}
+.subtab-panel{display:none}
+.subtab-panel.is-active{display:block}
+#option_tabs{margin:4px 0 14px;border-bottom:1px solid var(--line)}
+.chip.ok::before{background:var(--ok)}
+.chip.warn::before{background:#c98a13}
 
 /* ---------- responsive ---------- */
 @media(max-width:900px){
@@ -22173,12 +22181,21 @@ var __async = (__this, __arguments, generator) => {
 <div id="legacy_section" hidden><h3>Anciennes sources à rattacher</h3><p class="hint">Sélectionnez la classe et l’option de destination ci-dessus avant de rattacher un fichier.</p><div id="i_legacy" class="list"></div></div>
 </div></section>
 <section class="tab" id="settings">
+<div class="subtabs" id="settings_tabs" role="tablist" aria-label="Sections des réglages">
+  <button type="button" class="is-active" data-sub="school" role="tab" aria-selected="true">Établissement</button>
+  <button type="button" data-sub="ia" role="tab" aria-selected="false">Connexion IA</button>
+  <button type="button" data-sub="options" role="tab" aria-selected="false">Options et prévisions</button>
+  <button type="button" data-sub="data" role="tab" aria-selected="false">Données et GitHub</button>
+</div>
+<div class="subtab-panel is-active" data-sub="school">
 <form class="card" id="school_form"><div class="card-head"><h2>École et paramètres communs</h2></div><p class="section-lead">Les options actuelles et futures héritent de ces valeurs pour les champs qu’elles laissent vides.</p>
 <label for="s_etab">Établissement</label><input id="s_etab" maxlength="120">
 <div class="row"><div><label for="s_discipline">Discipline par défaut</label><input id="s_discipline" maxlength="120"></div><div><label for="s_duree">Durée par défaut</label><input id="s_duree" maxlength="60"></div></div>
 <label for="s_facilitateur">Nom du facilitateur (facultatif)</label><input id="s_facilitateur" maxlength="120">
 <label for="s_view">Aperçu des paramètres communs</label><select id="s_view"><option value="hide">Masquer</option><option value="values">Afficher les valeurs enregistrées</option></select><div id="s_preview"></div>
 <div class="toolbar"><button class="act" id="school_button" type="submit">Enregistrer les paramètres communs</button></div><p class="msg" id="s_msg" role="status"></p></form>
+</div>
+<div class="subtab-panel" data-sub="ia">
 <details class="card" id="connection_display" open><summary>Connexion IA</summary>
 <form id="connection_form" aria-label="Réglages de la connexion IA">
 <p class="hint">pedahp appelle directement le service choisi. La clé n’est ni intégrée au fichier ni enregistrée : elle reste en mémoire jusqu’à la fermeture ou à l’actualisation de la page. Le fournisseur reçoit le contenu nécessaire à la génération. N’envoyez pas de données personnelles d’élèves.</p>
@@ -22194,8 +22211,13 @@ var __async = (__this, __arguments, generator) => {
 <p class="hint">Choisissez un autre fournisseur et son modèle, puis cliquez sur « Définir comme secours ». Resélectionnez ensuite le fournisseur principal et enregistrez-le. En cas de quota atteint, le secours reçoit les mêmes données. Si vous désactivez le filtre gratuit pour le secours, son utilisation peut être facturée.</p>
 <div class="toolbar"><button class="ghost" id="ia_fallback_add" type="button" disabled>Définir comme secours</button><button class="ghost" id="ia_fallback_clear" type="button">Retirer le secours</button></div><p class="hint" id="ia_fallback_info" role="status"></p></div>
 <div class="toolbar"><button class="act" id="ia_save" type="submit" disabled>Enregistrer la sélection</button><button class="ghost" id="ia_test" type="button" disabled>Tester la connexion</button></div><p class="msg" id="c_msg" role="status"></p></form></details>
-<form class="card" id="option_form"><div class="card-head"><h2>Options par classe</h2></div><label for="o_view">Aperçu des options enregistrées</label><select id="o_view"><option value="hide">Masquer</option><option value="current">Afficher l’option sélectionnée</option><option value="all">Afficher toutes les classes et options</option></select><div id="o_saved"></div>
-<label for="o_edit">Option à configurer</label><select id="o_edit"></select>
+</div>
+<div class="subtab-panel" data-sub="options">
+<form class="card" id="option_form"><div class="card-head"><h2>Options par classe</h2></div>
+<p class="section-lead">Chaque option a son onglet : son plan, sa prévision de matière et ses réglages de cours.</p>
+<div class="subtabs" id="option_tabs" role="tablist" aria-label="Options de cours"></div>
+<label for="o_view">Aperçu des options enregistrées</label><select id="o_view"><option value="hide">Masquer</option><option value="current">Afficher l’option sélectionnée</option><option value="all">Afficher toutes les classes et options</option></select><div id="o_saved"></div>
+<select id="o_edit" class="sr-only" tabindex="-1" aria-hidden="true"></select>
 <div class="row"><div><label for="o_classe">Classe</label><input id="o_classe" required maxlength="80" placeholder="Ex. : 4e B"></div><div><label for="o_name">Nom de l’option</label><input id="o_name" required maxlength="100" placeholder="Ex. : Commerciale et gestion"></div></div>
 <div class="row"><div><label for="o_discipline">Discipline (sinon valeur commune)</label><input id="o_discipline" maxlength="120"></div><div><label for="o_duree">Durée (sinon valeur commune)</label><input id="o_duree" maxlength="60"></div></div>
 <label for="o_ref">Référence de l’option</label><input id="o_ref" maxlength="500">
@@ -22210,13 +22232,24 @@ var __async = (__this, __arguments, generator) => {
 <label for="o_forecast">Texte extrait ou prévision saisie manuellement</label><textarea id="o_forecast" maxlength="180000" placeholder="Semaine 1&#10;Date : du 7 au 11 décembre&#10;Thème : …&#10;Objectifs : …&#10;Notions : …&#10;Activités : …"></textarea>
 <p class="hint">Privilégiez un tableau avec les colonnes Semaine, Date ou période, Thème, Objectifs, Notions et Activités, ou un bloc clairement intitulé « Semaine 1 », puis « Semaine 2 », etc. Vérifiez l’aperçu avant d’enregistrer. Les PDF scannés demandent une reconnaissance de texte préalable.</p>
 <div id="o_preview" hidden><h3 id="o_preview_title" role="status"></h3><div id="o_preview_rows" class="list"></div></div>
-<div class="toolbar"><button class="act" type="submit" id="btn_save_option">Enregistrer la classe et son option</button><button class="ghost" type="button" id="btn_use">Utiliser cette option</button></div><p class="msg" id="o_msg" role="status"></p>
+<div class="toolbar"><button class="act" type="submit" id="btn_save_option">Enregistrer cette option</button><button class="ghost" type="button" id="btn_use">Utiliser cette option</button></div><p class="msg" id="o_msg" role="status"></p>
 </form>
+</div>
+<div class="subtab-panel" data-sub="data">
 <div class="card" id="data_card"><div class="card-head"><h2>Données et sauvegarde</h2></div>
 <p class="section-lead">Les réglages et le classeur restent sur cet appareil. Exportez-les dans un fichier data.json pour les sauvegarder ou les transférer vers un autre poste.</p>
 <dl class="kv"><dt>Stockage</dt><dd id="data_status">Vérification…</dd><dt>Contenu</dt><dd id="data_counts">—</dd></dl>
 <div class="data-actions"><button class="act" type="button" id="btn_export_data">Exporter data.json</button><button class="ghost" type="button" id="btn_import_data">Importer data.json</button><input type="file" id="data_file" accept="application/json,.json" hidden></div>
 <p class="msg" id="d_msg" role="status"></p></div>
+<div class="card" id="github_card"><div class="card-head"><h2>Sauvegarde automatique sur GitHub</h2><span class="chip" id="gh_chip">Inactive</span></div>
+<p class="section-lead">Après chaque modification, pedahp enregistre data.json dans votre dépôt. Le jeton sert uniquement à cette écriture et ne figure jamais dans le fichier.</p>
+<div class="row"><div><label for="gh_owner">Compte GitHub</label><input id="gh_owner" maxlength="80" placeholder="Emma1208" autocomplete="off" spellcheck="false"></div><div><label for="gh_repo">Dépôt</label><input id="gh_repo" maxlength="80" placeholder="pedahp" autocomplete="off" spellcheck="false"></div><div><label for="gh_branch">Branche</label><input id="gh_branch" maxlength="80" placeholder="main" autocomplete="off" spellcheck="false"></div></div>
+<label for="gh_token">Jeton GitHub (Contents : lecture et écriture)</label><input type="password" id="gh_token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+<label class="checkline"><input type="checkbox" id="gh_remember"> Mémoriser le jeton sur cet appareil</label>
+<p class="hint">Créez un jeton limité à ce dépôt avec la seule permission « Contents : Read and write ». Sans mémorisation, la sauvegarde reprend à la prochaine saisie du jeton.</p>
+<div class="toolbar"><button class="act" type="button" id="gh_connect">Activer la sauvegarde</button><button class="ghost" type="button" id="gh_push">Envoyer maintenant</button><button class="ghost" type="button" id="gh_pull">Récupérer depuis GitHub</button><button class="ghost danger" type="button" id="gh_disconnect">Désactiver</button></div>
+<p class="msg" id="gh_msg" role="status"></p><p class="hint" id="gh_last"></p></div>
+</div>
 </section>
 </main>
 </div>
@@ -23930,6 +23963,243 @@ function pedWire(){
   };
 }
 
+
+/* ---------- sous-onglets des réglages ---------- */
+function pedShowSub(name){
+  const bar = el('settings_tabs');
+  if(bar){
+    Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
+      const on = b.dataset.sub === name;
+      b.classList.toggle('is-active',on);
+      b.setAttribute('aria-selected',on ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.subtab-panel'),function(p){
+    p.classList.toggle('is-active',p.dataset.sub === name);
+  });
+}
+function pedSubtabs(){
+  const bar = el('settings_tabs');
+  if(bar){
+    Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
+      b.onclick = function(){pedShowSub(b.dataset.sub);};
+    });
+  }
+  pedShowSub('school');
+}
+
+/* ---------- un onglet par option de cours ---------- */
+function pedOptionTabs(){
+  const host = el('option_tabs');
+  if(!host) return;
+  const current = val('o_edit');
+  const items = [['','＋ Nouvelle option']].concat(optionsSorted().map(function(o){return [o.id,o.classe + ' · ' + o.name];}));
+  host.replaceChildren.apply(host,items.map(function(item){
+    const b = make('button',item[1]);
+    b.type = 'button';
+    b.className = item[0] === current ? 'is-active' : '';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',item[0] === current ? 'true' : 'false');
+    b.onclick = function(){
+      set('o_edit',item[0]);
+      editOption();
+      say('o_msg','');
+      pedOptionTabs();
+    };
+    return b;
+  }));
+}
+const pedBaseRefreshOptionList = refreshOptionList;
+refreshOptionList = function(chosen,year){pedBaseRefreshOptionList(chosen,year);pedOptionTabs();};
+const pedBaseEditOption = editOption;
+editOption = function(year){pedBaseEditOption(year);pedOptionTabs();};
+
+/* ---------- sauvegarde automatique sur GitHub ---------- */
+const GH_KEY = 'pedahp_github_sync_v1';
+const GH_TOKEN_KEY = 'pedahp_github_token_v1';
+let ghSync = {owner:'Emma1208',repo:'pedahp',branch:'main',enabled:false};
+let ghToken = '';
+let ghSha = '';
+let ghLastPayload = '';
+let ghTimer = null;
+let ghBusy = false;
+let ghSuppress = false;
+
+function b64enc(str){
+  const bytes = [];
+  for(const ch of str){
+    const c = ch.codePointAt(0);
+    if(c < 0x80) bytes.push(c);
+    else if(c < 0x800) bytes.push(0xC0 | (c >> 6),0x80 | (c & 63));
+    else if(c < 0x10000) bytes.push(0xE0 | (c >> 12),0x80 | ((c >> 6) & 63),0x80 | (c & 63));
+    else bytes.push(0xF0 | (c >> 18),0x80 | ((c >> 12) & 63),0x80 | ((c >> 6) & 63),0x80 | (c & 63));
+  }
+  let bin = '';
+  for(let i = 0;i < bytes.length;i += 8192) bin += String.fromCharCode.apply(null,bytes.slice(i,i + 8192));
+  return btoa(bin);
+}
+function b64dec(b64){
+  const bin = atob(String(b64).replace(/\s/g,''));
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0;i < bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  if(typeof TextDecoder === 'function') return new TextDecoder('utf-8').decode(bytes);
+  let out = '';
+  for(let i = 0;i < bytes.length;i++) out += String.fromCharCode(bytes[i]);
+  return decodeURIComponent(escape(out));
+}
+function ghChip(text,tone){
+  const chip = el('gh_chip');
+  if(!chip) return;
+  chip.className = 'chip' + (tone ? ' ' + tone : '');
+  chip.textContent = text;
+}
+function ghInfo(){
+  const last = localStorage.getItem(GH_KEY + '_last');
+  const box = el('gh_last');
+  if(!box) return;
+  box.textContent = !ghSync.enabled ? 'Sauvegarde automatique désactivée.' : (last ? 'Dernier envoi : ' + new Date(last).toLocaleString('fr-FR') + '.' : 'Aucun envoi pour le moment.');
+}
+function ghSave(){
+  try{
+    localStorage.setItem(GH_KEY,JSON.stringify(ghSync));
+    if(ghSync.enabled && el('gh_remember') && el('gh_remember').checked && ghToken) localStorage.setItem(GH_TOKEN_KEY,ghToken);
+    else localStorage.removeItem(GH_TOKEN_KEY);
+  }catch(e){}
+}
+function ghLoad(){
+  const saved = pedLS(GH_KEY,null);
+  if(saved && typeof saved === 'object') ghSync = Object.assign(ghSync,saved);
+  ghToken = localStorage.getItem(GH_TOKEN_KEY) || '';
+  set('gh_owner',ghSync.owner);set('gh_repo',ghSync.repo);set('gh_branch',ghSync.branch);
+  if(ghToken){set('gh_token',ghToken);el('gh_remember').checked = true;}
+  ghChip(ghSync.enabled ? (ghToken ? 'Prête' : 'Jeton requis') : 'Inactive',ghSync.enabled && ghToken ? 'ok' : 'warn');
+  ghInfo();
+}
+async function ghApi(path,opts){
+  const o = Object.assign({},opts || {});
+  o.headers = Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer ' + ghToken,'X-GitHub-Api-Version':'2022-11-28'},o.headers || {});
+  const res = await fetch('https://api.github.com/repos/' + encodeURIComponent(ghSync.owner) + '/' + encodeURIComponent(ghSync.repo) + path,o);
+  if(!res.ok){
+    let msg = 'GitHub a refusé la requête (' + res.status + ')';
+    try{const j = await res.json();if(j && j.message) msg += ' : ' + j.message;}catch(e){}
+    const err = new Error(msg);
+    err.status = res.status;
+    throw err;
+  }
+  return res.status === 204 ? null : res.json();
+}
+function pedCollect(){
+  const m = mirrorRead();
+  const base = {
+    app:'pedahp',version:'2.0.0',exported_at:new Date().toISOString(),
+    school:Object.assign({},school),
+    options:options,
+    lots:lots,
+    sources:sources.map(function(s){return {id:s.id,classe:s.classe,option:s.option,name:s.name,size:s.size,added:s.added};}),
+    prefs:Object.fromEntries(Object.entries(m.prefs || {}).filter(function(p){return p[0] !== 'folder' && p[0].indexOf('preview:') !== 0 && p[0] !== 'draft_v3';})),
+    documents:{types:titles},
+    sources_text_included:false
+  };
+  const withText = Object.assign({},base,{sources:sources,sources_text_included:true});
+  return JSON.stringify(withText).length < 3500000 ? withText : base;
+}
+async function ghPush(force){
+  if(!ghSync.enabled || !ghToken) throw new Error('Renseignez un jeton GitHub puis activez la sauvegarde.');
+  if(ghBusy) return;
+  ghBusy = true;
+  ghChip('Envoi…','warn');
+  try{
+    const text = JSON.stringify(pedCollect(),null,2);
+    if(!force && text === ghLastPayload){ghChip('À jour','ok');return;}
+    if(!ghSha){
+      try{const cur = await ghApi('/contents/data.json?ref=' + encodeURIComponent(ghSync.branch));ghSha = cur.sha;}catch(e){ghSha = '';}
+    }
+    const body = {message:'pedahp : sauvegarde automatique des données',content:b64enc(text),branch:ghSync.branch};
+    if(ghSha) body.sha = ghSha;
+    let out;
+    try{
+      out = await ghApi('/contents/data.json',{method:'PUT',body:JSON.stringify(body)});
+    }catch(e){
+      if(e.status !== 409) throw e;
+      const cur = await ghApi('/contents/data.json?ref=' + encodeURIComponent(ghSync.branch));
+      body.sha = cur.sha;
+      out = await ghApi('/contents/data.json',{method:'PUT',body:JSON.stringify(body)});
+    }
+    ghSha = out && out.content ? out.content.sha : '';
+    ghLastPayload = text;
+    const now = new Date().toISOString();
+    try{localStorage.setItem(GH_KEY + '_last',now);}catch(e){}
+    ghChip('Synchronisé','ok');
+    say('gh_msg','data.json enregistré dans ' + ghSync.owner + '/' + ghSync.repo + ' à ' + new Date(now).toLocaleTimeString('fr-FR') + '.','ok');
+    ghInfo();
+  }catch(e){
+    ghChip('Erreur','warn');
+    say('gh_msg',errorText(e),'err');
+    throw e;
+  }finally{ghBusy = false;}
+}
+function pedSchedulePush(){
+  if(!ghSync.enabled || !ghToken || ghSuppress) return;
+  clearTimeout(ghTimer);
+  ghTimer = setTimeout(function(){ghPush().catch(function(){});},8000);
+}
+async function ghPull(){
+  const file = await ghApi('/contents/data.json?ref=' + encodeURIComponent(ghSync.branch));
+  if(!file || !file.content) throw new Error('data.json est absent du dépôt.');
+  const text = b64dec(file.content);
+  JSON.parse(text);
+  ghSuppress = true;
+  try{
+    await pedImport({text:function(){return Promise.resolve(text);}});
+    ghSha = file.sha;
+    ghLastPayload = '';
+    say('gh_msg','Données récupérées depuis GitHub et appliquées.','ok');
+    ghChip('Synchronisé','ok');
+  }finally{ghSuppress = false;}
+}
+async function ghConnect(){
+  const token = val('gh_token');
+  if(!token) throw new Error('Collez un jeton GitHub disposant du droit Contents : lecture et écriture.');
+  ghSync = {owner:val('gh_owner') || 'Emma1208',repo:val('gh_repo') || 'pedahp',branch:val('gh_branch') || 'main',enabled:true};
+  ghToken = token;
+  ghSha = '';
+  ghSave();
+  ghInfo();
+  await ghPush(true);
+}
+function ghDisconnect(){
+  ghSync.enabled = false;
+  ghToken = '';
+  ghSha = '';
+  try{localStorage.removeItem(GH_TOKEN_KEY);}catch(e){}
+  set('gh_token','');
+  ghSave();
+  ghChip('Inactive','warn');
+  ghInfo();
+  say('gh_msg','Sauvegarde automatique désactivée.','ok');
+}
+function ghWire(){
+  const c = el('gh_connect');
+  if(c) c.onclick = function(){action(c,'gh_msg',ghConnect);};
+  const p = el('gh_push');
+  if(p) p.onclick = function(){action(p,'gh_msg',function(){return ghPush(true);});};
+  const r = el('gh_pull');
+  if(r) r.onclick = function(){action(r,'gh_msg',ghPull);};
+  const d = el('gh_disconnect');
+  if(d) d.onclick = ghDisconnect;
+  const rem = el('gh_remember');
+  if(rem) rem.onchange = function(){if(rem.checked) ghSave();else {try{localStorage.removeItem(GH_TOKEN_KEY);}catch(e){}}};
+  ghLoad();
+}
+
+/* toute écriture déclenche la sauvegarde */
+const pedBaseTx = tx;
+tx = async function(stores,mode,fn){
+  const result = await pedBaseTx(stores,mode,fn);
+  if(mode === 'readwrite') pedSchedulePush();
+  return result;
+};
+
 async function pedahpBoot(){
   pedProbe();
   try{
@@ -23940,7 +24210,7 @@ async function pedahpBoot(){
     try{refreshGenFields();renderSources();renderArchive();}catch(err){}
     say('g_msg','Le classeur n’a pas pu être ouvert. Vos réglages restent disponibles ; exportez data.json depuis les réglages avant de continuer.','err');
   }
-  pedBrand(); pedStatus(); pedCounts(); pedWire();
+  pedBrand(); pedStatus(); pedCounts(); pedWire(); pedSubtabs(); ghWire();
   const start = location.hash.slice(1);
   tab(PED_TABS.indexOf(start) >= 0 ? start : 'gen');
   pedDefaultsFile();
