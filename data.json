@@ -1,7 +1,7 @@
 {
   "app": "pedahp",
   "version": "2.0.0",
-  "exported_at": "2026-12-05T10:07:26.167Z",
+  "exported_at": "2026-12-05T10:07:34.241Z",
   "school": {
     "etab": "Minga La Paix",
     "discipline": "",
@@ -28,7 +28,41 @@
       }
     }
   ],
-  "lots": [],
+  "lots": [
+    {
+      "etab": "Minga La Paix",
+      "facilitateur": "",
+      "year": "2026-2027",
+      "classe": "3eme",
+      "option": "Commercial",
+      "discipline": "Comptabilité générale",
+      "duree": "2h",
+      "semaine": 1,
+      "date": "",
+      "theme": "Introduction générale à la fiscalité",
+      "ref": "COURS DE FISCALITE 4eme CG.pdf",
+      "point": "Notions à traiter : Introduction générale à la fiscalité : définition, objet et importance",
+      "sourceOnly": true,
+      "id": "98497ca67a23c8c0c4bc6a10",
+      "optionId": "8415c2fce8c7185fe55029a4",
+      "stamp": "2026-12-05T10:07:25.764Z",
+      "path": [
+        "Cours",
+        "Année - 2026-2027",
+        "Classe - 3eme",
+        "Option - Commercial",
+        "Semaine 01",
+        "Lot 2026-12-05 - 98497ca67a23c8c0c4bc6a10"
+      ],
+      "files": [
+        "01_Fiche_de_preparation.pdf",
+        "02_Note_de_resume.docx",
+        "03_Journal_de_classe.docx",
+        "04_Cahier_de_composition.docx",
+        "05_Cahier_des_questions.docx"
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "80cf77f2edcfd0cf32c4ca1b",
