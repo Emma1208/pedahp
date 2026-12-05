@@ -21917,7 +21917,7 @@ var __async = (__this, __arguments, generator) => {
 
 
 <section class="tab active" id="gen">
-<div id="storage_session" class="notice" role="status" hidden><strong>Mode temporaire — sauvegarde automatique indisponible</strong><p>Vous pouvez préparer, relire et exporter les cinq documents. Les anciennes archives sont inaccessibles dans cette ouverture. Téléchargez chaque ZIP terminé avant de fermer ou d’actualiser cette page : les sources, brouillons et lots de cette session ne seront pas conservés.</p><details><summary>Retrouver le stockage permanent</summary><p>Après avoir téléchargé vos ZIP, ouvrez ENA dans un navigateur complet (par exemple Chrome ou Firefox), hors de l’aperçu de messagerie et hors navigation privée. Si l’erreur persiste, essayez une ouverture depuis une adresse HTTPS de confiance. Ne videz pas les données du navigateur : cela pourrait supprimer vos archives.</p></details></div>
+<div id="storage_session" class="notice" role="status" hidden><strong>Mode temporaire — sauvegarde automatique indisponible</strong><p>Vous pouvez préparer, relire et exporter les cinq documents. Les anciennes archives sont inaccessibles dans cette ouverture. Téléchargez chaque ZIP terminé avant de fermer ou d’actualiser cette page : les sources, brouillons et lots de cette session ne seront pas conservés.</p><details><summary>Retrouver le stockage permanent</summary><p>Après avoir téléchargé vos ZIP, ouvrez pedahp dans un navigateur complet (par exemple Chrome ou Firefox), hors de l’aperçu de messagerie et hors navigation privée. Si l’erreur persiste, essayez une ouverture depuis une adresse HTTPS de confiance. Ne videz pas les données du navigateur : cela pourrait supprimer vos archives.</p></details></div>
 <ol class="steps" aria-label="Étapes de préparation"><li id="step_1" aria-current="step">1. Préparer</li><li id="step_2">2. Relire</li><li id="step_3">3. Valider et classer</li></ol>
 <form class="card" id="gen_form">
 <h2>Préparer les cours de la semaine</h2>
@@ -21972,9 +21972,9 @@ var __async = (__this, __arguments, generator) => {
 <div class="row"><div><label for="s_discipline">Discipline par défaut</label><input id="s_discipline" maxlength="120"></div><div><label for="s_duree">Durée par défaut</label><input id="s_duree" maxlength="60"></div></div>
 <label for="s_facilitateur">Nom du facilitateur (facultatif)</label><input id="s_facilitateur" maxlength="120"><label for="s_view">Aperçu des paramètres communs</label><select id="s_view"><option value="hide">Masquer</option><option value="values">Afficher les valeurs enregistrées</option></select><div id="s_preview"></div>
 <button class="act" id="school_button" type="submit">Enregistrer les paramètres communs</button><p class="msg" id="s_msg" role="status"></p></form>
-<details class="card" id="connection_display" open><summary>Connexion IA sans serveur ENA</summary>
+<details class="card" id="connection_display" open><summary>Connexion IA sans serveur pedahp</summary>
 <form id="connection_form" aria-label="Réglages de la connexion IA">
-<p class="hint">ENA appelle directement le service choisi. La clé n’est ni intégrée au fichier ni enregistrée : elle reste en mémoire jusqu’à la fermeture ou à l’actualisation de la page. Le fournisseur reçoit le contenu nécessaire à la génération. N’envoyez pas de données personnelles d’élèves.</p>
+<p class="hint">pedahp appelle directement le service choisi. La clé n’est ni intégrée au fichier ni enregistrée : elle reste en mémoire jusqu’à la fermeture ou à l’actualisation de la page. Le fournisseur reçoit le contenu nécessaire à la génération. N’envoyez pas de données personnelles d’élèves.</p>
 <label for="ia_view">Fournisseurs à afficher</label><select id="ia_view"><option value="all">Tous</option><option value="ready">Avec clé saisie</option><option value="direct">Connexions directes</option><option value="routed">Hébergeurs via OpenRouter</option></select>
 <label for="ia_provider">Fournisseur IA</label><select id="ia_provider"></select><p class="hint" id="ia_provider_info" role="status"></p>
 <div id="ia_credentials" hidden><label for="ia_key">Clé API</label><input type="password" id="ia_key" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Coller la clé du fournisseur"><label class="checkline"><input id="ia_key_visible" type="checkbox" autocomplete="off"> Afficher la clé saisie</label><div class="toolbar"><button class="ghost" id="ia_key_use" type="button">Utiliser cette clé</button><button class="ghost" id="ia_forget" type="button">Effacer la clé</button></div></div>
@@ -22004,7 +22004,7 @@ var __async = (__this, __arguments, generator) => {
 <label for="o_forecast">Texte extrait ou prévision saisie manuellement</label><textarea id="o_forecast" maxlength="180000" placeholder="Semaine 1&#10;Date : du 7 au 11 décembre&#10;Thème : …&#10;Objectifs : …&#10;Notions : …&#10;Activités : …"></textarea>
 <p class="hint">Privilégiez un tableau avec les colonnes Semaine, Date / période, Thème, Objectifs, Notions et Activités, ou un bloc clairement intitulé « Semaine 1 », puis « Semaine 2 », etc. Vérifiez l’aperçu avant d’enregistrer. Les PDF scannés nécessitent une reconnaissance de texte préalable.</p>
 <div id="o_preview" hidden><h3 id="o_preview_title" role="status"></h3><div id="o_preview_rows" class="list"></div></div>
-<div class="toolbar"><button class="act" type="submit" id="btn_save_option">Enregistrer la classe et son option</button><button class="ghost" type="button" id="btn_use">Utiliser cette option</button></div><p class="msg" id="o_msg" role="status"></p>
+<div class="toolbar"><button class="act" type="submit" id="btn_save_option">Enregistrer la classe et son option</button><button class="ghost" type="button" id="btn_use">Utiliser cette option</button><button class="ghost" type="button" id="btn_dup_option">Dupliquer cette option</button></div><p class="msg" id="o_msg" role="status"></p>
 </form>
 <div class="card" id="data_card"><h2>Données et sauvegarde</h2>
 <p class="hint">Les réglages et le classeur restent sur cet appareil. Exportez-les dans un fichier data.json pour les sauvegarder ou les transférer.</p>
@@ -22018,6 +22018,9 @@ var __async = (__this, __arguments, generator) => {
 <label class="checkline"><input type="checkbox" id="gh_remember"> Mémoriser le jeton sur cet appareil</label>
 <p class="hint">Créez un jeton limité à ce dépôt avec la seule permission « Contents : Read and write ». Sans mémorisation, la sauvegarde reprend à la prochaine saisie.</p>
 <div class="toolbar"><button class="act" type="button" id="gh_connect">Activer la sauvegarde</button><button class="ghost" type="button" id="gh_push">Envoyer maintenant</button><button class="ghost" type="button" id="gh_pull">Récupérer depuis GitHub</button><button class="ghost danger" type="button" id="gh_disconnect">Désactiver</button></div>
+<div class="row"><div><label for="gh_backups">Copies datées</label><select id="gh_backups"></select></div></div>
+<p class="hint">Une copie par jour est conservée dans le dossier sauvegardes/ du dépôt. Choisissez-en une pour revenir à un état antérieur.</p>
+<div class="toolbar"><button class="ghost" type="button" id="gh_restore">Restaurer cette copie</button><button class="ghost" type="button" id="gh_refresh_backups">Actualiser la liste</button></div>
 <p class="msg" id="gh_msg" role="status"></p><p class="hint" id="gh_last"></p></div>
 </section>
 </main><dialog id="doc_dialog"><div class="toolbar"><strong id="doc_title"></strong><button id="doc_close" class="ghost">Fermer</button></div><div id="doc_body"></div></dialog><style>
@@ -23898,6 +23901,7 @@ async function ghPush(force){
     }
     ghSha = out && out.content ? out.content.sha : '';
     ghLastPayload = text;
+    try{await ghBackup(text);}catch(e){}
     const now = new Date().toISOString();
     try{localStorage.setItem(GH_KEY + '_last',now);}catch(e){}
     ghChip('Synchronisé','ok');
@@ -23937,6 +23941,7 @@ async function ghConnect(){
   ghSave();
   ghInfo();
   await ghPush(true);
+  try{await ghListBackups();}catch(e){}
 }
 function ghDisconnect(){
   ghSync.enabled = false;
@@ -23982,9 +23987,131 @@ async function pedahpBoot(){
     say('g_msg','Le classeur n’a pas pu être ouvert. Vos réglages restent disponibles ; exportez data.json depuis les réglages avant de continuer.','err');
   }
   pedBrand(); pedStatus(); pedCounts(); pedWire(); pedSubtabs(); ghWire();
+  try{pedExtraBoot();}catch(e){console.error("pedahp : extras",e);}
   const start = location.hash.slice(1);
   tab(PED_TABS.indexOf(start) >= 0 ? start : 'gen');
   pedDefaultsFile();
+}
+
+
+/* ---------- copies datées dans le dépôt ---------- */
+function ghBackup(text){
+  const d = new Date();
+  const stamp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const path = '/contents/sauvegardes/data-' + stamp + '.json';
+  const message = 'pedahp : sauvegarde du ' + stamp;
+  const put = function(sha){
+    const body = {message:message, content:b64enc(text), branch:ghSync.branch};
+    if(sha) body.sha = sha;
+    return ghApi(path,{method:'PUT',body:JSON.stringify(body)});
+  };
+  return ghApi(path + '?ref=' + encodeURIComponent(ghSync.branch),{method:'GET'})
+    .then(function(cur){return put(cur && cur.sha);})
+    .catch(function(e){
+      if(e && e.status === 404) return put('');
+      throw e;
+    });
+}
+function ghBackupOption(label,value){
+  const o = document.createElement('option');
+  o.value = value; o.textContent = label;
+  return o;
+}
+async function ghListBackups(){
+  const sel = el('gh_backups');
+  if(!sel) return;
+  if(!ghSync.enabled || !ghToken){
+    sel.replaceChildren(ghBackupOption('Activez la sauvegarde',''));
+    return;
+  }
+  let items = [];
+  try{
+    const list = await ghApi('/contents/sauvegardes?ref=' + encodeURIComponent(ghSync.branch));
+    items = (Array.isArray(list) ? list : []).filter(function(f){return f.type === 'file' && /^data-.*\.json$/.test(f.name);});
+    items.sort(function(a,b){return a.name < b.name ? 1 : a.name > b.name ? -1 : 0;});
+  }catch(e){
+    if(!e || e.status !== 404) throw e;
+  }
+  if(!items.length){sel.replaceChildren(ghBackupOption('Aucune copie datée',''));return;}
+  sel.replaceChildren.apply(sel, items.map(function(f){
+    return ghBackupOption(f.name.replace(/^data-/,'').replace(/\.json$/,''), f.path);
+  }));
+}
+async function ghRestore(){
+  const path = val('gh_backups');
+  if(!path) throw new Error('Choisissez une copie datée.');
+  if(!confirm('Remplacer les données actuelles par la copie du ' + path.replace(/^sauvegardes\/data-|\.json$/g,'') + ' ?')) return;
+  const file = await ghApi('/contents/' + path + '?ref=' + encodeURIComponent(ghSync.branch));
+  if(!file || !file.content) throw new Error('Cette copie est illisible.');
+  const text = b64dec(file.content);
+  JSON.parse(text);
+  ghSuppress = true;
+  try{
+    await pedImport({text:function(){return Promise.resolve(text);}});
+    say('gh_msg','Données restaurées depuis ' + path.replace('sauvegardes/','') + '.','ok');
+    ghChip('Restauré','ok');
+  }finally{ghSuppress = false;}
+}
+
+/* ---------- dupliquer une option vers une autre classe ---------- */
+function pedDuplicateOption(){
+  const o = byId(val('o_edit'));
+  if(!o){say('o_msg','Choisissez d’abord l’option à dupliquer.','err');return;}
+  for(const f of fields) set('o_'+f, o[f] || '');
+  set('o_name', o.name || '');
+  set('o_classe','');
+  set('o_edit','');
+  pendingPlanName = o.planName || '';
+  const years = Object.keys(o.forecasts || {});
+  const chosen = years.indexOf(val('o_year')) >= 0 ? val('o_year') : (years[years.length-1] || val('o_year'));
+  if(chosen) set('o_year', chosen);
+  const key = forecastKey(o.discipline || school.discipline);
+  const fc = o.forecasts && chosen && o.forecasts[chosen] ? o.forecasts[chosen][key] : null;
+  set('o_forecast', fc && fc.text ? fc.text : '');
+  pendingForecastName = fc && fc.name ? fc.name : '';
+  pedOptionTabs();
+  el('o_classe').focus();
+  say('o_msg','Option copiée. Indiquez la classe de destination, vérifiez le nom, puis enregistrez.','ok');
+}
+
+/* ---------- contrôle avant génération ---------- */
+function pedCheckGen(){
+  const out = [];
+  if(!val('g_classe')) out.push('Choisissez la classe.');
+  if(!val('g_option')) out.push('Choisissez l’option de cours.');
+  if(!String(val('g_discipline')||'').trim()) out.push('Indiquez la discipline.');
+  if(!/^[0-9]{4}-[0-9]{4}$/.test(String(val('g_year')||'').trim())) out.push('Écrivez l’année scolaire sous la forme AAAA-AAAA.');
+  const w = Number(val('g_semaine'));
+  if(!(w >= 1 && w <= 53)) out.push('Le numéro de semaine doit aller de 1 à 53.');
+  if(!String(val('g_point')||'').trim()) out.push('Renseignez le point du programme de la semaine.');
+  if(val('g_source_only') && !val('g_source')) out.push('Choisissez la source exclusive, ou décochez le mode exclusif.');
+  return out;
+}
+function pedWrapGen(){
+  const form = el('gen_form');
+  if(!form || form.__pedChecked) return;
+  const base = form.onsubmit;
+  form.onsubmit = function(e){
+    const issues = pedCheckGen();
+    if(issues.length){
+      e.preventDefault();
+      say('g_msg', issues.join(' '), 'err');
+      return false;
+    }
+    return base ? base.call(this,e) : undefined;
+  };
+  form.__pedChecked = true;
+}
+
+function pedExtraBoot(){
+  pedWrapGen();
+  const dup = el('btn_dup_option');
+  if(dup) dup.onclick = function(){try{pedDuplicateOption();}catch(e){say('o_msg',errorText(e),'err');}};
+  const rb = el('gh_refresh_backups');
+  if(rb) rb.onclick = function(){action(rb,'gh_msg',ghListBackups);};
+  const rs = el('gh_restore');
+  if(rs) rs.onclick = function(){action(rs,'gh_msg',ghRestore);};
+  if(ghSync.enabled && ghToken) ghListBackups().catch(function(){});
 }
 
 pedahpBoot();
