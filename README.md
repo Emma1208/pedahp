@@ -31,11 +31,11 @@ Chaque lot validé produit aussi un ZIP complet, rangé par année, classe, opti
 
 ## Sauvegarde automatique sur GitHub
 
-Dans **Réglages → Données et GitHub**, renseignez le compte, le dépôt, la branche et un jeton, puis activez la sauvegarde. Après chaque modification (paramètres, option, source, lot validé ou supprimé), pedahp réécrit `data.json` dans le dépôt, avec un envoi différé de quelques secondes pour regrouper les changements.
+Dans **Paramètres → Sauvegarde automatique sur GitHub**, renseignez le compte, le dépôt, la branche et un jeton, puis activez la sauvegarde. Après chaque modification (paramètres, option, source, lot validé ou supprimé), pedahp réécrit `data.json` dans le dépôt, avec un envoi différé de quelques secondes pour regrouper les changements.
 
 Pour créer le jeton : GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Limitez-le à un seul dépôt et accordez uniquement **Contents : Read and write**. Le jeton n'est jamais écrit dans `data.json` ; il reste en mémoire, sauf si vous cochez « Mémoriser le jeton sur cet appareil ».
 
-Attention : ce dépôt est public, donc `data.json` est lisible par tout le monde. Pour garder les données privées, créez un second dépôt privé (par exemple `pedahp-data`) et indiquez-le dans les réglages ; l'application publiée reste publique, vos données non.
+Attention : ce dépôt est public, donc `data.json` est lisible par tout le monde. Pour garder les données privées, créez un second dépôt privé (par exemple `pedahp-data`) et indiquez-le dans les paramètres ; l'application publiée reste publique, vos données non.
 
 ## `data.json`
 
