@@ -1,61 +1,25 @@
 {
   "app": "pedahp",
   "version": "2.0.0",
-  "updated_at": "2026-12-05",
-  "description": "Assistant de préparation pédagogique : cinq documents par semaine de cours, relus puis classés.",
-  "language": "fr",
-  "entry": "index.html",
+  "exported_at": "2026-12-05T09:27:16.396Z",
   "school": {
     "etab": "Minga La Paix",
     "discipline": "",
     "duree": "1 h 30",
     "facilitateur": ""
   },
-  "documents": [
-    {
-      "key": "fiche",
-      "title": "Fiche de préparation",
-      "format": "pdf",
-      "description": "Déroulé de la séance : objectifs, notions, activités du facilitateur et des apprenants, évaluation."
-    },
-    {
-      "key": "note",
-      "title": "Note de résumé",
-      "format": "docx",
-      "description": "Résumé de cours structuré pour les apprenants."
-    },
-    {
-      "key": "journal",
-      "title": "Journal de classe",
-      "format": "docx",
-      "description": "Traçabilité de la séance : date, contenu traité, devoirs, observations."
-    },
-    {
-      "key": "composition",
-      "title": "Cahier de composition",
-      "format": "docx",
-      "description": "Sujet d'évaluation avec corrigé et barème."
-    },
-    {
-      "key": "questions",
-      "title": "Cahier des questions",
-      "format": "docx",
-      "description": "Questions de vérification des acquis, classées par niveau."
-    }
-  ],
   "options": [],
-  "settings": {
-    "school_year": "2026-2027",
-    "max_source_chars": 12000000,
-    "pdf_max_pages": 600,
-    "storage": [
-      "localStorage",
-      "indexedDB"
-    ],
-    "backup_file": "data.json"
+  "lots": [],
+  "sources": [],
+  "prefs": {},
+  "documents": {
+    "types": [
+      "Fiche de préparation",
+      "Note de résumé — Cours",
+      "Journal de classe",
+      "Cahier de composition",
+      "Cahier des questions"
+    ]
   },
-  "notes": [
-    "data.json sert de valeurs par défaut et de format de sauvegarde. Il est lu au démarrage quand aucune option n'est encore enregistrée.",
-    "Les clés d'API ne sont jamais stockées dans ce fichier ni dans le navigateur : elles restent en mémoire pendant la session."
-  ]
+  "sources_text_included": true
 }
