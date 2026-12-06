@@ -1,7 +1,7 @@
 {
   "app": "pedahp",
   "version": "2.0.0",
-  "exported_at": "2026-12-06T15:32:13.792Z",
+  "exported_at": "2026-12-06T15:38:59.711Z",
   "school": {
     "etab": "Minga La Paix",
     "discipline": "",
@@ -29,6 +29,39 @@
     }
   ],
   "lots": [
+    {
+      "etab": "Minga La Paix",
+      "facilitateur": "",
+      "year": "2026-2027",
+      "classe": "3eme",
+      "option": "Commercial",
+      "discipline": "Comptabilité générale",
+      "duree": "2h",
+      "semaine": 2,
+      "date": "",
+      "theme": "Notion sur impot",
+      "ref": "COURS DE FISCALITE 4eme CG.pdf",
+      "point": "Notions à traiter : Impôt, taxe, redevance et parafiscalité",
+      "sourceOnly": true,
+      "id": "daeb7aaad0f14f3d326d11d4",
+      "optionId": "8415c2fce8c7185fe55029a4",
+      "stamp": "2026-12-06T15:38:51.245Z",
+      "path": [
+        "Cours",
+        "Année - 2026-2027",
+        "Classe - 3eme",
+        "Option - Commercial",
+        "Semaine 02",
+        "Lot 2026-12-06 - daeb7aaad0f14f3d326d11d4"
+      ],
+      "files": [
+        "01_Fiche_de_preparation.pdf",
+        "02_Note_de_resume.docx",
+        "03_Journal_de_classe.docx",
+        "04_Cahier_de_composition.docx",
+        "05_Cahier_des_questions.docx"
+      ]
+    },
     {
       "etab": "Minga La Paix",
       "facilitateur": "",
