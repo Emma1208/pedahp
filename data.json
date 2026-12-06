@@ -1,7 +1,7 @@
 {
   "app": "pedahp",
   "version": "2.0.0",
-  "exported_at": "2026-12-06T16:41:45.661Z",
+  "exported_at": "2026-12-06T16:47:23.881Z",
   "school": {
     "etab": "Minga La Paix",
     "discipline": "",
@@ -29,6 +29,39 @@
     }
   ],
   "lots": [
+    {
+      "etab": "Minga La Paix",
+      "facilitateur": "",
+      "year": "2026-2027",
+      "classe": "3eme",
+      "option": "Commercial",
+      "discipline": "Comptabilité générale",
+      "duree": "2h",
+      "semaine": 3,
+      "date": "",
+      "theme": "Notions à traiter : Classification des impôts",
+      "ref": "COURS DE FISCALITE 4eme CG.pdf",
+      "point": "Notions à traiter : Classification des impôts",
+      "sourceOnly": true,
+      "id": "86b831a02cc1f458b8dfd946",
+      "optionId": "8415c2fce8c7185fe55029a4",
+      "stamp": "2026-12-06T16:42:23.386Z",
+      "path": [
+        "Cours",
+        "Année - 2026-2027",
+        "Classe - 3eme",
+        "Option - Commercial",
+        "Semaine 03",
+        "Lot 2026-12-06 - 86b831a02cc1f458b8dfd946"
+      ],
+      "files": [
+        "01_Fiche_de_preparation.pdf",
+        "02_Note_de_resume.docx",
+        "03_Journal_de_classe.docx",
+        "04_Cahier_de_composition.docx",
+        "05_Cahier_des_questions.docx"
+      ]
+    },
     {
       "etab": "Minga La Paix",
       "facilitateur": "",
