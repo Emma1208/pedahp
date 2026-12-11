@@ -1,0 +1,14 @@
+{
+  "app": "pedahp",
+  "schema": 1,
+  "encoding": "gzip+base64",
+  "updatedAt": null,
+  "device": null,
+  "counts": {
+    "lots": 0,
+    "sources": 0,
+    "options": 0,
+    "classes": 0
+  },
+  "payload": ""
+}
