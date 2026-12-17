@@ -1,12 +1,12 @@
 # pedahp — Assistant de préparation pédagogique
 
-Application web autonome (un seul fichier HTML) pour préparer les cours de la semaine, relire les cinq documents produits, les classer dans un classeur et les exporter.
+Application web autonome (un seul fichier HTML) pour préparer les cours de la semaine, relire les cinq documents produits, les classer dans un classeur et les exporter. Les cinq documents sont générés en PDF ; les tableaux écrits par l'IA au format Markdown sont convertis en vrais tableaux dans les PDF et dans l'aperçu.
 
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | L'application complète : interface, connexion IA, classeur, génération PDF et Word. |
+| `index.html` | L'application complète : interface, connexion IA, classeur, génération des cinq PDF (avec tableaux). |
 | `data.json` | Les données de l'application, lues et écrites par le bouton « Synchroniser GitHub ». |
 | `manifest.webmanifest` | Manifeste PWA : nom, icônes, affichage plein écran. |
 | `sw.js` | Service worker : installation sur mobile et ouverture hors connexion. |
@@ -54,5 +54,6 @@ Le service worker met en cache la page et les icônes ; `data.json` est toujours
 
 ## Limites connues
 
-- Les documents PDF et Word du classeur restent dans le stockage du navigateur : exportez les ZIP depuis le classeur pour les conserver ou les transférer.
+- Les cinq documents PDF du classeur restent dans le stockage du navigateur : exportez les ZIP depuis le classeur pour les conserver ou les transférer.
+- Les tableaux générés par l'IA sont rendus en vrais tableaux s'ils suivent le format Markdown (`| a | b |` avec une ligne `|---|---|`). Les figures et images ne sont pas générées.
 - GitHub limite la taille des fichiers : `data.json` reste largement en dessous tant que les sources texte restent raisonnables.
