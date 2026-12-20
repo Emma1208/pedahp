@@ -55,5 +55,5 @@ Le service worker met en cache la page et les icônes ; `data.json` est toujours
 ## Limites connues
 
 - Les cinq documents PDF du classeur restent dans le stockage du navigateur : exportez les ZIP depuis le classeur pour les conserver ou les transférer.
-- Les tableaux générés par l'IA sont rendus en vrais tableaux s'ils suivent le format Markdown (`| a | b |` avec une ligne `|---|---|`). Les figures et images ne sont pas générées.
+- Les tableaux générés par l'IA sont rendus en vrais tableaux s'ils suivent le format Markdown (`| a | b |` avec une ligne `|---|---|`). Pour les leçons de géométrie, les figures ASCII légendées produites dans un bloc `figure` sont préservées en police monospace dans le PDF ; les schémas ne sont demandés que lorsqu'ils aident réellement la compréhension.
 - GitHub limite la taille des fichiers : `data.json` reste largement en dessous tant que les sources texte restent raisonnables.
