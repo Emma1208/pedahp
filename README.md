@@ -1,6 +1,6 @@
 # pedahp — Assistant de préparation pédagogique
 
-Application web autonome (un seul fichier HTML) pour préparer les cours de la semaine, relire les cinq documents produits, les classer dans un classeur et les exporter. Les cinq documents sont générés en PDF ; les tableaux écrits par l'IA au format Markdown sont convertis en vrais tableaux dans les PDF et dans l'aperçu.
+Application web autonome (un seul fichier HTML) pour préparer les cours de la semaine, relire les cinq documents produits, les classer dans un classeur et les exporter. Les cinq documents sont générés en PDF ; les tableaux Markdown sont convertis en vrais tableaux PDF et les figures géométriques ASCII sont préservées en police monospace.
 
 ## Contenu du dépôt
 
